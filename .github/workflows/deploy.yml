@@ -33,16 +33,8 @@ jobs:
           cache: 'pnpm'
 
       - name: Install Dependencies
-        run: |
-        # pnpm install --frozen-lockfile
-        echo "strict-peer-dependencies=false" >> .npmrc
-  
-        pnpm install --frozen-lockfile || pnpm install --no-frozen-lockfile
-
-        pnpm add -D wrangler@^3.99.0 --force
-
-        echo "Wrangler version:"
-        npx wrangler --version
+        run: pnpm install --frozen-lockfile
+      
 
       - name: Run deploy script
         env:
